@@ -1,0 +1,12 @@
+# Podaci (preuzimaju se sa Kaggle-a, videti README.md)
+Last_Year_All_Field_Bridges.csv
+Last_Year_All_Field_Bridges.xlsx
+
+# Virtuelno okruženje
+.venv/
+
+# Python
+__pycache__/
+
+# Jupyter
+.ipynb_checkpoints/
