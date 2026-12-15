@@ -55,4 +55,11 @@ U Jupyter-u pokrenuti **Kernel → Restart Kernel and Run All Cells**.
 ## Ponovljivost
 
 - Verzije paketa su fiksirane u `requirements.txt`.
-- Svi slučajni postupci koriste `random_state = 42`.
+- Svi slučajni postupci koriste `random_state = 42`; pri poređenju bliskih modela podele se ponavljaju i sa semenima 7 i
+  2026.
+- Od sekcije 5 svaki proces koristi jednu nit numeričkih biblioteka, a računanje teče u šest paralelnih procesa, pa je
+  rezultat isti kao pri sekvencijalnom računanju.
+- Teška računanja (podešavanje i poređenje modela u sekcijama 5 i 6) čuvaju rezultate u folderu `rezultati/`, koji je deo
+  repozitorijuma. Notebook ih pri pokretanju učitava, pa izvršavanje svih ćelija traje nekoliko minuta. Za ponovno
+  računanje svih rezultata treba na početku sekcije 5 postaviti `PONOVO_RACUNAJ = True` (na laptopu sa 8 jezgara traje
+  više od 15 sati).

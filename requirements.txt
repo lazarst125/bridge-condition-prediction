@@ -1,4 +1,5 @@
 ipykernel==7.4.0
+joblib==1.6.0
 jupyter==1.1.1
 matplotlib==3.11.2
 nbdime==4.0.4
@@ -8,3 +9,4 @@ scikit-learn==1.9.1
 scipy==1.18.1
 seaborn==0.13.2
 shap==0.54.1
+threadpoolctl==3.8.0
