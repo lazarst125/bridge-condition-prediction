@@ -10,6 +10,21 @@ Binarna klasifikacija: da li most zahteva pažnju (stanje *Fair* ili *Poor*) ili
 
 Ceo postupak (definicija problema, podela podataka, eksplorativna analiza, priprema, poređenje modela, redukcija dimenzionalnosti, završna evaluacija, interpretacija i diskusija) nalazi se u [`notebook.ipynb`](notebook.ipynb).
 
+## Rezultati
+
+Završni modeli su izabrani na trening skupu (SVM sa RBF jezgrom kao najbolji pojedinačni model i `HistGradientBoostingClassifier`
+kao najbolji ansambl) i jednom ocenjeni na test skupu od 3.007 objekata, od kojih 759 zahteva pažnju:
+
+| Model | F2 | Odziv | Preciznost | PR-AUC |
+|---|---|---|---|---|
+| Svi objekti zahtevaju pažnju (referentni) | 0,628 | 1,000 | 0,252 | 0,252 |
+| SVM (RBF) | 0,729 | 0,880 | 0,431 | 0,683 |
+| HGB | 0,744 | 0,912 | 0,429 | 0,723 |
+
+- Razlika F2 (HGB − SVM) je 0,016, sa 95% intervalom poverenja [−0,0002; 0,0316], pa nije statistički značajna na nivou 5%.
+- Od prvih 100 objekata sa liste HGB-a 95 zahteva pažnju, prema oko 25 kod nasumičnog izbora.
+- Selekcija kolona je opravdana: HGB sa 100 umesto 211 kolona ima praktično isti rezultat.
+
 ## Podaci
 
 - **Izvor:** [2022 National Bridge Inventory Data](https://www.kaggle.com/datasets/cynthiamengyuanli/2022-national-bridge-inventory-data) (Kaggle)
@@ -59,7 +74,7 @@ U Jupyter-u pokrenuti **Kernel → Restart Kernel and Run All Cells**.
   2026.
 - Od sekcije 5 svaki proces koristi jednu nit numeričkih biblioteka, a računanje teče u šest paralelnih procesa, pa je
   rezultat isti kao pri sekvencijalnom računanju.
-- Teška računanja (podešavanje i poređenje modela u sekcijama 5 i 6) čuvaju rezultate u folderu `rezultati/`, koji je deo
-  repozitorijuma. Notebook ih pri pokretanju učitava, pa izvršavanje svih ćelija traje nekoliko minuta. Za ponovno
+- Teška računanja (podešavanje i poređenje modela u sekcijama 5 i 6, redukcija u sekciji 8, permutaciona važnost i krive
+  učenja u sekcijama 10 i 11) čuvaju rezultate u folderu `rezultati/`, koji je deo repozitorijuma. Notebook ih pri pokretanju učitava, pa izvršavanje svih ćelija traje nekoliko minuta. Za ponovno
   računanje svih rezultata treba na početku sekcije 5 postaviti `PONOVO_RACUNAJ = True` (na laptopu sa 8 jezgara traje
   više od 15 sati).
