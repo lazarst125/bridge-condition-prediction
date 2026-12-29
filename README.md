@@ -21,7 +21,7 @@ kao najbolji ansambl) i jednom ocenjeni na test skupu od 3.007 objekata, od koji
 | SVM (RBF) | 0,729 | 0,880 | 0,431 | 0,683 |
 | HGB | 0,744 | 0,912 | 0,429 | 0,723 |
 
-- Razlika F2 (HGB − SVM) je 0,016, sa 95% intervalom poverenja [−0,0002; 0,0316], pa nije statistički značajna na nivou 5%.
+- Razlika F2 (HGB - SVM) je 0,016, sa 95% intervalom poverenja [-0,0002; 0,0316], pa nije statistički značajna na nivou 5%.
 - Od prvih 100 objekata sa liste HGB-a 95 zahteva pažnju, prema oko 25 kod nasumičnog izbora.
 - Selekcija kolona je opravdana: HGB sa 100 umesto 211 kolona ima praktično isti rezultat.
 
@@ -65,7 +65,7 @@ pip install -r requirements.txt
 jupyter notebook notebook.ipynb
 ```
 
-U Jupyter-u pokrenuti **Kernel → Restart Kernel and Run All Cells**.
+U Jupyter-u, u meniju **Kernel**, izabrati **Restart Kernel and Run All Cells**.
 
 ## Ponovljivost
 
